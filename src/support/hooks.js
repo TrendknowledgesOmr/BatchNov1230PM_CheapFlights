@@ -1,6 +1,7 @@
 import { Before, After, setDefaultTimeout } from "@cucumber/cucumber";
 import { chromium } from "playwright"
 import HomePage from "../pages/staysearchpage.js";
+import FlightPage from "../pages/flightsearchpage.js";
 
 setDefaultTimeout(30000)
 
@@ -11,6 +12,7 @@ Before(async function () {
     this.context = null;
     this.page = null;
     this.homepage = null;
+    this.flightpage = null;
 
     this.browser = await chromium.launch({ headless: false });
 
@@ -29,6 +31,7 @@ Before(async function () {
 
     this.page = await this.context.newPage();
     this.homepage = new HomePage(this.page)
+    this.flightpage = new FlightPage(this.page)
     })
 
 After(async function () {
