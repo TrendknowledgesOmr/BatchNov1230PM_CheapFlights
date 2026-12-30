@@ -3,7 +3,10 @@ export default{
         import:['src/stepdefinition/**/*.step.js',
             'src/support/hooks.js',
         ],
-        format:['progress'],
+        format:['progress','allure-cucumberjs/reporter'],
+        formateOption:{
+            resultsDir :"allure-results"
+        },
 
         publishQuiet:true
 
